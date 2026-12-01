@@ -1,0 +1,72 @@
+:root{--bg:#2a1020;--card:#fff4ef;--ink:#3b1a2b;--rose:#e8537a;--gold:#f6c177}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;font-family:'Poppins',sans-serif;color:#fff;background:radial-gradient(circle at 30% 20%,#5a1f3d,var(--bg) 70%)}
+h1{font-family:'Pacifico',cursive;font-size:clamp(2rem,7vw,3.8rem);color:var(--gold);font-weight:400}
+p{max-width:60ch;line-height:1.8}
+.btn{display:inline-block;padding:14px 32px;border:none;border-radius:50px;background:var(--rose);color:#fff;font:600 1rem 'Poppins',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:scale(1.06)}
+.btn:focus-visible{outline:3px solid var(--gold)}
+.letter{background:var(--card);color:var(--ink);padding:32px;border-radius:12px;max-width:560px;text-align:left;box-shadow:0 10px 30px #0006}
+.letter p{margin-bottom:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:100%;max-width:900px}
+.gallery figure{background:var(--card);padding:8px 8px 12px;border-radius:6px;color:var(--ink);font-size:.85rem}
+.gallery figure:nth-child(odd){transform:rotate(-2deg)}
+.gallery figure:nth-child(even){transform:rotate(2deg)}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:6px}
+.hidden{display:none}
+.heart{position:fixed;top:-30px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh)}}
+#music-btn{position:fixed;top:14px;right:14px;z-index:5}
+@media (prefers-reduced-motion:reduce){.heart{display:none}}
+/* ===== Celebration page ===== */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.balloon{position:fixed;bottom:-140px;width:60px;height:76px;border-radius:50% 50% 48% 48%;animation:rise linear forwards;z-index:1}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:50px;background:#fff8}
+@keyframes rise{to{transform:translateY(-130vh) translateX(var(--sway,30px))}}
+#photo-box{opacity:0;transform:scale(.2) rotate(-15deg);transition:all 1.4s cubic-bezier(.2,1.4,.4,1);z-index:2;background:var(--card);padding:12px 12px 16px;border-radius:8px;box-shadow:0 0 50px #f6c177aa;max-width:340px;width:90%}
+#photo-box.show{opacity:1;transform:scale(1) rotate(0)}
+#photo-box img{width:100%;border-radius:4px;display:block}
+#photo-box p{color:var(--ink);margin-top:10px;font-family:'Pacifico',cursive}
+#title{opacity:0;transition:opacity 1s;z-index:2}
+#title.show{opacity:1}
+/* ===== Extras: stars, fade-in, sparkles, lightbox ===== */
+body{animation:pagein .9s ease both}
+@keyframes pagein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 90px,#f6c177,transparent),radial-gradient(1.5px 1.5px at 200px 40px,#fff,transparent),radial-gradient(2px 2px at 70px 150px,#fff,transparent);
+ background-size:240px 200px;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+body>*{position:relative;z-index:1}
+#music-btn{position:fixed}
+.spark{position:fixed;pointer-events:none;z-index:9;font-size:16px;animation:fade .9s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(-24px) scale(.4)}}
+.gallery img{cursor:zoom-in;transition:transform .3s}
+.gallery figure:hover{transform:rotate(0) scale(1.05);transition:transform .3s}
+#lightbox{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+#lightbox img{max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 0 40px #f6c17788;animation:pagein .4s}
+.cursor::after{content:"|";animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){body,body::before,.spark{animation:none}}
+/* ===== Surprise page: candle + Mocha ===== */
+#stage{position:relative;width:100%;max-width:340px;min-height:300px;display:flex;align-items:center;justify-content:center}
+#cake1{width:300px;max-width:85vw;transition:opacity .8s,transform .8s}
+#cake1.gone{opacity:0;transform:scale(.6)}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .25s ease-in-out infinite alternate;transition:opacity .2s}
+.glow{animation:glow 1s ease-in-out infinite alternate;transition:opacity .2s}
+@keyframes flick{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.15) rotate(4deg)}}
+@keyframes glow{from{opacity:.25}to{opacity:.55}}
+.blown .flame,.blown .glow{opacity:0;animation:none}
+.smoke{opacity:0}
+.blown .smoke{animation:puff 1.4s ease-out forwards}
+.blown .smoke:nth-of-type(2){animation-delay:.2s}
+@keyframes puff{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-45px) scale(1.8)}}
+#mocha{position:absolute;width:300px;max-width:88vw;opacity:0;transform:translateX(-120vw) scale(.5)}
+#mocha.come{opacity:1;animation:walkin 3.2s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes walkin{0%{transform:translateX(-120vw) rotate(-6deg) scale(.5)}35%{transform:translateX(-30px) rotate(4deg) scale(.55)}55%{transform:translateX(0) rotate(-3deg) scale(.6)}100%{transform:translateX(0) rotate(0) scale(1.18)}}
+#mocha .bob{animation:bob .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{to{transform:translateY(-6px)}}
+#mocha .cakegrp{transform-box:fill-box;transform-origin:50% 50%}
+#mocha.come .cakegrp{animation:offer 3.2s ease-out forwards}
+@keyframes offer{0%,55%{transform:scale(1)}100%{transform:scale(1.2) translateY(6px)}}
+#hint{min-height:1.6em;color:var(--gold);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}

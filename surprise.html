@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Birthday Surprise 🎁</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<audio id="bg-music" src="music/song.mp3" loop></audio><button id="music-btn" class="btn">🔊 Music</button>
+<h1>Birthday Surprise 🎁</h1>
+<div id="stage">
+  <!-- Jalti hui candle wala cake -->
+  <svg id="cake1" viewBox="0 0 200 200" aria-label="Cake with burning candle">
+    <ellipse cx="100" cy="182" rx="80" ry="10" fill="#d9c7c0"/>
+    <rect x="35" y="140" width="130" height="42" rx="8" fill="#f4a6c0"/>
+    <rect x="50" y="102" width="100" height="40" rx="8" fill="#ffd1e0"/>
+    <path d="M50 108q10 14 20 0t20 0 20 0 20 0 20 0v-8H50z" fill="#fff"/>
+    <rect x="96" y="66" width="8" height="38" rx="2" fill="#f6c177"/>
+    <circle class="glow" cx="100" cy="50" r="26" fill="#ffd66b"/>
+    <ellipse class="flame" cx="100" cy="54" rx="7" ry="13" fill="#ff9d2e"/>
+    <ellipse class="flame" cx="100" cy="57" rx="3.5" ry="7" fill="#fff3a8"/>
+    <circle class="smoke" cx="100" cy="55" r="5" fill="#ccc"/>
+    <circle class="smoke" cx="104" cy="52" r="4" fill="#bbb"/>
+  </svg>
+  <!-- Mocha (cartoon bear) cake leke aata hai -->
+  <svg id="mocha" viewBox="0 0 300 300" aria-label="Mocha the bear holding a cake">
+   <g class="bob">
+    <ellipse cx="150" cy="235" rx="72" ry="58" fill="#8b5a3c"/>
+    <circle cx="92" cy="62" r="24" fill="#a0704a"/><circle cx="92" cy="62" r="12" fill="#e8b896"/>
+    <circle cx="208" cy="62" r="24" fill="#a0704a"/><circle cx="208" cy="62" r="12" fill="#e8b896"/>
+    <circle cx="150" cy="115" r="72" fill="#a0704a"/>
+    <ellipse cx="150" cy="138" rx="32" ry="24" fill="#f1d3b3"/>
+    <circle cx="124" cy="105" r="8" fill="#2b1a12"/><circle cx="127" cy="102" r="3" fill="#fff"/>
+    <circle cx="176" cy="105" r="8" fill="#2b1a12"/><circle cx="179" cy="102" r="3" fill="#fff"/>
+    <ellipse cx="150" cy="127" rx="9" ry="6" fill="#2b1a12"/>
+    <path d="M136 142q14 16 28 0" fill="none" stroke="#2b1a12" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="105" cy="128" r="9" fill="#ff9bb5" opacity=".7"/><circle cx="195" cy="128" r="9" fill="#ff9bb5" opacity=".7"/>
+    <g class="cakegrp">
+      <ellipse cx="150" cy="268" rx="62" ry="8" fill="#e6d6cf"/>
+      <rect x="100" y="222" width="100" height="44" rx="7" fill="#f4a6c0"/>
+      <path d="M100 228q8 12 16 0t16 0 16 0 16 0 16 0 16 0v-6H100z" fill="#fff"/>
+      <path d="M150 244l-7-7a4.5 4.5 0 016.5-6l.5.6.5-.6a4.5 4.5 0 016.5 6z" fill="#e8537a"/>
+      <rect x="146" y="196" width="8" height="28" rx="2" fill="#f6c177"/>
+      <text x="150" y="192" text-anchor="middle" font-size="18">✨</text>
+    </g>
+    <ellipse cx="93" cy="238" rx="17" ry="26" fill="#8b5a3c"/><ellipse cx="207" cy="238" rx="17" ry="26" fill="#8b5a3c"/>
+   </g>
+  </svg>
+</div>
+<p id="hint">Candle jal rahi hai... 5</p>
+<button id="blow-btn" class="btn" disabled>Candle bujhao 💨</button>
+<p id="cake-msg" class="hidden">Meet aapka santu baby 🐻 — ye lo cake khao 🥺 aur chalo chalo ek acha sa wish mango 👉👈✨🎂!</p>
+<a id="next-btn" class="btn hidden" href="celebration.html">Next Surprise 🎈</a>
+<script src="script.js"></script>
+<script src="surprise.js"></script>
+</body></html>
